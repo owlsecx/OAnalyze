@@ -1,58 +1,144 @@
-# 🦉 OAnalyze
+<h1 align="center">🦉 OAnalyze</h1>
+
+<p align="center"><b>Advanced Cryptanalysis Suite</b><br/>
+classical ciphers · frequency / IC / Kasiski · hashes · encoding · entropy · XOR</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OCipher-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Proprietary-orange?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OCipher-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OAnalyze** — Cryptanalysis and cipher breaking tool
+<p align="center">
+  <a href="https://github.com/owlsecx/OAnalyze/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — Use only on ciphertext and samples you are authorised to analyse. Unauthorised use is illegal.
 
 ---
 
 ## 📌 Overview
 
-OAnalyze is a professional cryptanalysis suite for breaking and studying classical ciphers and inspecting unknown data. It provides frequency analysis, Index of Coincidence, Kasiski testing, Vigenère and substitution solvers, Caesar/ROT analysis and rail-fence/Atbash/Affine modules, alongside hash identification and cracking. Entropy and encoding detectors help triage unknown blobs, and an auto-analyze pipeline chains the modules for a first pass.
+> 🔓 **OAnalyze is fully open source.** The complete source code is published in
+> this repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
+
+OAnalyze is an offline cryptanalysis workbench written in pure Python. It breaks and inspects classical ciphers (Caesar, Vigenère with IC/chi² and Kasiski, monoalphabetic hill-climb, Atbash, affine, ROT-N, rail fence), identifies and cracks hashes, detects encodings, measures entropy, recovers single-byte XOR, and runs a one-shot auto-analyse pipeline. Standard library only.
+
+---
+
+## 💭 Why I built this
+
+I kept a pile of one-off scripts for Caesar, Vigenère, XOR and hash ID. I wanted one offline menu that covers the classical toolkit plus entropy and encoding detection without installing anything. That is OAnalyze.
+
+— Khaled.s.Haddad
 
 ---
 
 ## ✨ Features
 
-- Frequency analysis, Index of Coincidence and Kasiski key-length detection
-- Automatic Vigenère and hill-climb substitution cipher breakers
-- Caesar / ROT-N analysis and rail-fence, Atbash and Affine modules
-- Signature-based hash identification plus dictionary and brute-force cracking
-- Shannon entropy and Base64/32/16/URL/hex encoding detection
-- Auto-analyze pipeline and non-interactive file analysis mode
+- **Classical ciphers** — Caesar, Vigenère, substitution, Atbash, affine, ROT-N, rail fence
+- **Hash ID / crack** and encoding detection (Base64/32/16, hex, URL, Morse…)
+- **Entropy / IC / Kasiski / n-grams** and single-byte XOR recovery
+- **Auto-analyse** pipeline for a one-shot verdict
+- Interactive 16-module menu — stdlib only, fully offline
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- **No Python installation needed** — runs as a standalone executable
+- Python 3.8+ (standard library only)
+
+---
+
+## 📥 Install / Download
+
+**Prebuilt Linux x86-64 binary** — download `OAnalyze` from the
+[v1.0 release](https://github.com/owlsecx/OAnalyze/releases/tag/v1.0):
+
+```bash
+chmod +x OAnalyze
+./OAnalyze
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/owlsecx/OAnalyze.git
+cd OAnalyze
+python3 OAnalyze --help
+# or:
+python3 -m oanalyze --help
+```
 
 ---
 
 ## 🚀 Usage
 
 ```bash
-./OAnalyze cipher.txt
-./OAnalyze
-./OAnalyze --help
+# interactive menu
+python3 OAnalyze
+
+# analyse a file non-interactively
+python3 OAnalyze -f ciphertext.txt
+
+# plain output for piping
+python3 OAnalyze -f ciphertext.txt --no-color
 ```
+
+Run `OAnalyze` with no flags for the interactive menu where available. `--help` lists every flag.
+
+---
+
+## 🗂️ Project layout
+
+```
+LICENSE
+README.md
+pyproject.toml
+.gitignore
+OAnalyze
+oanalyze/
+oanalyze/__init__.py
+oanalyze/analysis.py
+oanalyze/cli.py
+oanalyze/common.py
+oanalyze/crypto.py
+oanalyze/modules.py
+oanalyze/ui.py
+```
+
+---
+
+## 🔍 Transparency
+
+OAnalyze is fully open source: the complete code is in this repository, so you can
+read exactly what it does. **No telemetry, no analytics, no licence check-in.**
+It uses only the Python standard library. Verify it yourself — read the source.
+
+Release signing, GPL compliance and vulnerability reporting:
+[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+
+---
+
+## 🤝 Feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/owlsecx/OAnalyze/issues). Pull requests are welcome.
 
 ---
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
+OAnalyze is part of the **OwlSec Toolkit**: 275+ original security and privacy
+tools, shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 🔗 [owlsec.org](https://owlsec.org)
 
@@ -60,31 +146,6 @@ This tool is part of the **OwlSec** suite — a collection of 275+ security and 
 
 ## ©️ License
 
-Proprietary — © 2026 Owlsec LLC. All rights reserved.
+© 2026 Khaled.s.Haddad / Owlsec LLC
 
-*Tools are distributed as pre-built executables. Source code is proprietary.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is closed-source. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OAnalyze --help   # watch every network call
-firejail --net=none ./OAnalyze --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+Released under the [GNU General Public License v3.0](LICENSE).
