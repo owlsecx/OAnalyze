@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oanalyze"
+version = "1.0.0"
+description = "OAnalyze: advanced cryptanalysis suite (classical ciphers, hashes, entropy). Part of the OwlSec Toolkit."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OAnalyze = "oanalyze.__main__:main"
+
+[tool.setuptools]
+packages = ["oanalyze"]
