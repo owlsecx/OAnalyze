@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""OAnalyze — launcher. The implementation lives in the oanalyze package."""
+from oanalyze.common import *  # noqa: F401,F403
+from oanalyze.ui import *  # noqa: F401,F403
+from oanalyze.crypto import *  # noqa: F401,F403
+from oanalyze.analysis import *  # noqa: F401,F403
+from oanalyze.modules import *  # noqa: F401,F403
+from oanalyze.cli import *  # noqa: F401,F403
+
+if __name__ == "__main__":
+    args = parse_args()
+
+    if args.no_color:
+        # Monkey-patch all colour codes to empty strings
+        for attr in dir(C):
+            if not attr.startswith("_") and isinstance(getattr(C, attr), str):
+                setattr(C, attr, "")
+
+    try:
+        if args.file:
+            analyse_file(args.file)
+        else:
+            main_menu()
+    except KeyboardInterrupt:
+        print(color("\n\n  [!] Interrupted by user.\n", C.YELLOW))
+        sys.exit(0)
+    except BrokenPipeError:
+        sys.exit(0)
