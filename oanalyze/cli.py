@@ -24,7 +24,7 @@ MENU_ITEMS = [
     ("12", "Pattern Detector",        "N-grams, repeats, word-length distribution",    mod_patterns),
     ("13", "Entropy Analyzer",        "Shannon entropy + byte distribution",           mod_entropy),
     ("14", "Encoding Detector",       "Base64/32/16/Hex/URL/Binary/Morse detect",      mod_encoding),
-    ("15", "Auto Analyze",            "Full AI-assisted pipeline with verdict",        mod_auto),
+    ("15", "Auto Analyze",            "Full cryptanalysis pipeline with verdict",      mod_auto),
     ("16", "XOR Brute-Force",         "Single-byte XOR key recovery",                  mod_xor_brute),
 ]
 

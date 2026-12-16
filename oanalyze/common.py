@@ -32,7 +32,7 @@ Modules:
   12. Pattern Detector          - N-grams, repeats, structure
   13. Entropy Analyzer          - Randomness & compression detection
   14. Encoding Detector         - Base64/32/16/URL/Hex detection
-  15. Auto Analyze              - Full AI-assisted pipeline
+  15. Auto Analyze              - Full cryptanalysis pipeline
 """
 
 # ── Standard Library ─────────────────────────────────────────────────────────
