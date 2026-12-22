@@ -602,7 +602,7 @@ def mod_hash_crack():
 
     export_results({
         "hash": target, "type": ht, "cracked": result is not None,
-        "password": result, "method": method, "tried": tried,
+        "password": "[REDACTED]" if result is not None else None, "method": method, "tried": tried,
         "time_seconds": round(elapsed, 2),
     }, "oanalyze_crack")
 
