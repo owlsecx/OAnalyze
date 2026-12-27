@@ -8,14 +8,14 @@
 # ║   ╚██████╔╝██║  ██║██║ ╚███║██║  ██║███████╗██║   ███████╗███████╗ ║
 # ║    ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚══╝╚═╝  ╚═╝╚══════╝╚═╝   ╚══════╝╚══════╝ ║
 # ║                                                                      ║
-# ║   Advanced Cryptanalysis Suite  ·  v1.0                             ║
+# ║   Advanced Cryptanalysis Suite  ·  v2.0.0                             ║
 # ║   Author  : khaled.s.haddad                                         ║
 # ║   Website : owlsec.org                                              ║
 # ║                                                                      ║
 # ╚══════════════════════════════════════════════════════════════════════╝
 
 """
-OAnalyze v1.0 — Professional Cryptanalysis Toolkit
+OAnalyze v2.0.0 — Professional Cryptanalysis Toolkit
 ===================================================
 Modules:
   01. Frequency Analysis        - Letter frequency + English comparison
@@ -32,7 +32,7 @@ Modules:
   12. Pattern Detector          - N-grams, repeats, structure
   13. Entropy Analyzer          - Randomness & compression detection
   14. Encoding Detector         - Base64/32/16/URL/Hex detection
-  15. Auto Analyze              - Full cryptanalysis pipeline
+  15. Auto Analyze              - Full automated pipeline
 """
 
 # ── Standard Library ─────────────────────────────────────────────────────────

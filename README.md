@@ -10,11 +10,11 @@ classical ciphers · frequency / IC / Kasiski · hashes · encoding · entropy �
   <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3"/>
   <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OAnalyze/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OAnalyze/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -47,6 +47,8 @@ I kept a pile of one-off scripts for Caesar, Vigenère, XOR and hash ID. I wante
 - **Hash ID / crack** and encoding detection (Base64/32/16, hex, URL, Morse…)
 - **Entropy / IC / Kasiski / n-grams** and single-byte XOR recovery
 - **Auto-analyse** pipeline for a one-shot verdict
+- **Scriptable auto-crack** — `--crack TEXT` breaks Caesar/Affine and flags the likely
+  encoding in one shot (add `--json` for machine-readable output)
 - Interactive 16-module menu — stdlib only, fully offline
 
 ---
@@ -61,7 +63,7 @@ I kept a pile of one-off scripts for Caesar, Vigenère, XOR and hash ID. I wante
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OAnalyze` from the
-[v1.0 release](https://github.com/owlsecx/OAnalyze/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OAnalyze/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OAnalyze

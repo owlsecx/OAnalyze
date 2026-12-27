@@ -155,7 +155,7 @@ def banner():
   ╚██████╔╝██║  ██║██║ ╚████║██║  ██║███████╗██║   ███████╗███████╗
    ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝╚═╝   ╚══════╝╚══════╝
 """, C.CYAN))
-    print(color("             Advanced Cryptanalysis Suite  ·  v1.0", C.BOLD + C.MAGENTA))
+    print(color("             Advanced Cryptanalysis Suite  ·  v2.0.0", C.BOLD + C.MAGENTA))
     print(color("  Freq · IC · Kasiski · Vigenere · Substitution · Affine · Hash · Encoding", C.DIM + C.WHITE))
     print()
     print(
@@ -174,7 +174,7 @@ def show_help():
 
     print()
     print(color("╔" + "═"*W + "╗", C.CYAN))
-    title = "  OAnalyze v1.0 — Help & Usage Guide  "
+    title = "  OAnalyze v2.0.0 — Help & Usage Guide  "
     print(border + rpad(color(title, C.BOLD + C.WHITE), W) + border)
     print(hline())
 

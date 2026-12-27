@@ -17,10 +17,15 @@ if __name__ == "__main__":
                 setattr(C, attr, "")
 
     try:
-        if args.file:
+        if args.crack is not None:
+            sys.exit(cli_crack(args.crack, args.json))
+        elif args.file:
             analyse_file(args.file)
         else:
             main_menu()
+    except EOFError:
+        print(color("\n\n  [✔] Goodbye! — owlsec.org\n", C.BOLDGREEN))
+        sys.exit(0)
     except KeyboardInterrupt:
         print(color("\n\n  [!] Interrupted by user.\n", C.YELLOW))
         sys.exit(0)

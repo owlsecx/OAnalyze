@@ -24,7 +24,7 @@ MENU_ITEMS = [
     ("12", "Pattern Detector",        "N-grams, repeats, word-length distribution",    mod_patterns),
     ("13", "Entropy Analyzer",        "Shannon entropy + byte distribution",           mod_entropy),
     ("14", "Encoding Detector",       "Base64/32/16/Hex/URL/Binary/Morse detect",      mod_encoding),
-    ("15", "Auto Analyze",            "Full cryptanalysis pipeline with verdict",      mod_auto),
+    ("15", "Auto Analyze",            "Full automated pipeline with verdict",        mod_auto),
     ("16", "XOR Brute-Force",         "Single-byte XOR key recovery",                  mod_xor_brute),
 ]
 
@@ -61,7 +61,11 @@ def main_menu():
         )
         print(); print(DLINE)
 
-        choice = input(color("[»] Select module: ", C.BOLDYELLOW)).strip().upper()
+        try:
+            choice = input(color("[»] Select module: ", C.BOLDYELLOW)).strip().upper()
+        except EOFError:
+            print(color("\n\n  [✔] Goodbye! — owlsec.org\n", C.BOLDGREEN))
+            sys.exit(0)
 
         if choice == "0":
             print(color("\n  [✔] Goodbye! — owlsec.org\n", C.BOLDGREEN))
@@ -96,13 +100,23 @@ def main_menu():
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="OAnalyze",
-        description="OAnalyze v1.0 — Advanced Cryptanalysis Suite",
+        description="OAnalyze v2.0.0 — Advanced Cryptanalysis Suite",
         formatter_class=argparse.RawTextHelpFormatter,
     )
     parser.add_argument(
         "-f", "--file",
         metavar="FILE",
         help="Analyse a text file non-interactively.",
+    )
+    parser.add_argument(
+        "--crack",
+        metavar="TEXT",
+        help="Auto-crack a classical cipher (Caesar/Affine) + detect encoding.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="With --crack: emit JSON.",
     )
     parser.add_argument(
         "--no-color",
@@ -112,6 +126,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--version",
         action="version",
-        version="OAnalyze 1.0 — owlsec.org",
+        version="OAnalyze 2.0.0 — owlsec.org",
     )
     return parser.parse_args()

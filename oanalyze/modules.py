@@ -862,6 +862,29 @@ def mod_auto():
 #  FILE ANALYSIS MODE
 # ══════════════════════════════════════════════════════════════════════════════
 
+def cli_crack(text: str, as_json: bool = False) -> int:
+    """Scriptable cipher auto-crack: Caesar + Affine + encoding hint."""
+    shift, caesar_pt = freq_caesar_crack(text)
+    affine = crack_affine(text)[:3]
+    enc = detect_encoding(text[:2000])
+    if as_json:
+        import json
+        print(json.dumps({
+            "input": text,
+            "caesar": {"shift": shift, "plaintext": caesar_pt},
+            "affine": [{"a": a, "b": b, "score": round(s, 3), "plaintext": t} for a, b, s, t in affine],
+            "encodings": enc,
+        }, ensure_ascii=False, indent=2))
+        return 0
+    print(color("  OAnalyze — auto-crack", C.CYAN + C.BOLD))
+    print(f"  Caesar  : shift {shift} \u2192 {caesar_pt}")
+    for a, b, s, t in affine:
+        print(f"  Affine  : a={a} b={b} (chi\u00b2 {s:.1f}) \u2192 {t}")
+    if enc:
+        print(f"  Encoding: {enc[0]['encoding']} ({enc[0]['confidence']}%)")
+    return 0
+
+
 def analyse_file(path: str):
     """Non-interactive full analysis of a text file."""
     p = Path(path)
